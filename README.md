@@ -1,100 +1,164 @@
 # FP&A Executive Planning & Performance Model
-This project is a corporate-style FP&A workflow built end-to-end on synthetic data — from raw budget-vs-actual records through a validated data pipeline, monthly P&L, department variance analysis, driver-based forecasting, scenario planning, headcount and cash modeling, an illustrative DCF, and an executive PDF report.
-The model uses a fully synthetic dataset so it can be shared publicly without exposing confidential company information.
 
-**[ View the full Executive Report (PDF)](outputs/FPA_Executive_Report.pdf)** &nbsp;|&nbsp; **[ Explore the Excel Model](excel/FPnA_Corporate_Planning_Model.xlsx)**
+An end-to-end corporate-style Financial Planning & Analysis (FP&A) project built using synthetic financial data. This project demonstrates a complete financial planning workflow, from raw budget-vs-actual records to executive reporting and business decision support.
 
-## Why this project
+The workflow covers data validation, monthly P&L reporting, department variance analysis, driver-based forecasting, scenario planning, headcount and cash modeling, illustrative DCF analysis, and executive reporting.
 
-Leadership needs a repeatable monthly process to know whether the business is tracking to plan and where corrective action is required. This project builds that process: validate the data, produce a P&L, compare actuals to budget, flag material variances, identify drivers, forecast forward, stress-test with scenarios, and translate all of it into owned management actions.
+All financial data used in this project is synthetic and created for demonstration purposes.
+
+**Quick Access**
+
+- [Executive Report (PDF)](outputs/FPA_Executive_Report.pdf)
+- [Excel Financial Model](excel/FPnA_Corporate_Planning_Model.xlsx)
+- [GitHub Repository](https://github.com/bytemaster2000/Financial-Planning-Analysis-Dashboard)
+
+---
+
+## Project Overview
+
+Leadership needs a repeatable monthly process to understand whether business performance is tracking against financial plans and where corrective action is required.
+
+This project simulates that process by combining financial data validation, P&L reporting, budget-versus-actual analysis, variance identification, forecasting, scenario modeling, and management reporting.
+
+The objective is to transform raw financial data into meaningful insights that support better business decisions.
 
 ## Business Questions Answered
+
 - Are revenue, gross margin, OpEx, operating profit, and cash tracking to plan?
-- Which departments and accounts are driving material variance?
-- Which unfavorable variances require management escalation?
-- How should the forecast change when revenue growth, COGS, payroll, software, or travel assumptions move?
+- Which departments and accounts are driving material variances?
+- Which unfavorable variances require management attention?
+- How do changes in revenue growth, COGS, payroll, software, and travel assumptions affect forecasts?
 - What is the FY2026 base, upside, and downside outlook?
-- Is planned headcount financially supportable?
+- Is planned headcount financially sustainable?
 - Does the business maintain adequate liquidity?
-- Can every executive KPI be traced to a documented definition and source?
+- Can executive KPIs be traced to documented definitions and data sources?
 
 ## End-to-End FP&A Workflow
+
 **Source Data → Validation → Monthly P&L → KPI Scorecard → Variance Analysis → Management Commentary → Forecast Bridge → Rolling Forecast → Scenario & Sensitivity Analysis → Headcount Plan → Cash Forecast → Executive Dashboard → Governance & Controls**
 
-## Main Excel Deliverable
-`excel/FPnA_Corporate_Planning_Model.xlsx`
+## Key Deliverables
 
-## Core KPIs
+| Deliverable | Description |
+|---|---|
+| Excel Financial Model | Financial planning, reporting, forecasting, and scenario analysis |
+| Executive PDF Report | Consolidated financial insights and executive reporting |
+| SQL Reporting | KPI calculations, variance analysis, and management reporting |
+| Power BI Handoff Pack | DAX measures, dashboard blueprint, and data model specifications |
+| Python Scripts | Data validation and financial management analysis |
+
+**Main Excel File:** `excel/FPnA_Corporate_Planning_Model.xlsx`
+
+## Core Financial KPIs
+
 - Revenue
 - Gross Profit
 - Gross Margin %
-- Total OpEx
+- Total Operating Expenses
 - Operating Profit
 - Operating Margin %
-- Budget vs Actual Variance $
-- Budget vs Actual Variance %
-- Department OpEx Variance %
+- Budget vs Actual Variance ($)
+- Budget vs Actual Variance (%)
+- Department OpEx Variance (%)
 - Material Variance Status
 - FY2026 Forecast Revenue
 - FY2026 Forecast Operating Profit
-- Headcount / Payroll
+- Headcount and Payroll
 - Free Cash Flow
 - Ending Cash
 - Liquidity Status
 
 ## Methodology
 
-**Data grain:** one row per `Month × Department × Account` (420 rows, 12 months × 5 departments × 7 accounts).
+### Data Structure
 
-**Validation rules** all enforced before anything is published:
-- No duplicate grain combinations; no null Month/Department/Account
-- Budget and Actual are numeric; Variance and Variance % are recalculated, never hand-entered
-- All 12 fiscal months present for every department/account
-- Only approved departments and accounts appear
-- Revenue, COGS, and required OpEx categories present every month
-- Dashboard totals reconcile to the Excel P&L
+The dataset follows one row per `Month × Department × Account`.
 
-**Monthly close cadence** the project mirrors:
-load & validate actuals → refresh P&L & rank variances → update forecast & assumptions → draft commentary & assign actions → publish & archive.
+- 420 records
+- 12 months
+- 5 departments
+- 7 accounts
+
+### Data Validation Rules
+
+- No duplicate Month-Department-Account combinations.
+- No missing Month, Department, or Account values.
+- Budget and Actual values must be numeric.
+- Variance and Variance % are recalculated rather than manually entered.
+- All 12 fiscal months must be present for every department/account combination.
+- Only approved departments and accounts are included.
+- Revenue, COGS, and required OpEx categories must be present every month.
+- Dashboard totals must reconcile with the Excel P&L.
+
+### Monthly Financial Close Process
+
+1. Load and validate actual financial data.
+2. Refresh the P&L and identify significant variances.
+3. Update forecasts and financial assumptions.
+4. Prepare management commentary and assign corrective actions.
+5. Publish reports and archive the monthly version.
 
 ## Technical Stack
+
 ### Excel
-Financial modeling, P&L reporting, assumptions, forecast logic, scenario planning, variance analysis, DCF, controls, and executive reporting.
+Financial modeling, P&L reporting, assumptions, forecasting, scenario planning, variance analysis, DCF modeling, financial controls, and executive reporting.
 
 ### SQL
-Corporate-style reporting schema plus KPI, variance, rolling-trend, and management reporting queries.
+Corporate-style reporting schema with KPI calculations, variance analysis, rolling trends, and management reporting queries.
 
 ### Power BI / DAX
-A deployment-ready BI handoff pack includes DAX measures, a date table, data-model specification, executive dashboard page blueprint, corporate theme, refresh checklist, and reconciliation process.
+A BI handoff package containing:
+
+- DAX measures
+- Date table
+- Data model specification
+- Executive dashboard page blueprint
+- Corporate dashboard theme
+- Data refresh checklist
+- Financial reconciliation process
 
 ### Python
-Validation and management-analysis scripts demonstrate how finance data could be checked and prepared before recurring reporting.
+Data validation and management analysis scripts demonstrating how financial data can be checked, processed, and prepared for recurring reporting.
 
 ## Corporate Controls Demonstrated
+
 - Source-to-model reconciliation
-- Completeness checks
-- Duplicate/null validation
+- Data completeness checks
+- Duplicate and null validation
 - Material variance review
 - Forecast assumption change log
-- Dashboard-to-model tie-out
+- Dashboard-to-model reconciliation
 - Version control
 - Access-review concept
-- Monthly archive process
+- Monthly reporting archive process
 
-## Why This Project Is Job-Ready
-This project demonstrates more than spreadsheet mechanics. It shows the full FP&A thought process:
-1. Validate financial data.
-2. Translate actuals into a structured P&L.
-3. Explain plan vs actual performance.
-4. Identify financial drivers and management risks.
-5. Update the forward outlook.
-6. Evaluate scenarios and sensitivities.
-7. Link headcount and operating assumptions to the forecast.
-8. Monitor liquidity.
-9. Communicate actions to business partners and leadership.
-10. Maintain traceability, controls, and version discipline.
+## Key Skills Demonstrated
 
-## About this project
+1. Financial data validation and preparation.
+2. Structured P&L development.
+3. Budget vs Actual performance analysis.
+4. Financial variance identification and explanation.
+5. Driver-based financial forecasting.
+6. Scenario and sensitivity analysis.
+7. Headcount and payroll planning.
+8. Cash flow and liquidity monitoring.
+9. Executive reporting and management communication.
+10. Financial governance and controls.
 
-Built as a portfolio piece to demonstrate an end-to-end FP&A workflow — from raw data through executive decision support — the way a real finance function would run it monthly.
+## Contributors
 
+**Lakshmi Priya**
+
+- GitHub: [@bytemaster2000](https://github.com/bytemaster2000)
+- Repository: [FP&A Executive Dashboard](https://github.com/bytemaster2000/Financial-Planning-Analysis-Dashboard)
+
+
+This project was developed collaboratively. Contributions and credit are acknowledged accordingly.
+
+## About This Project
+
+Built as a collaborative portfolio project to demonstrate an end-to-end Financial Planning & Analysis workflow, from raw financial data to executive-level decision support.
+
+It reflects how a finance function can structure monthly reporting, analyze business performance, forecast future outcomes, and communicate actionable insights to leadership.
+
+**Note:** All financial data used in this project is synthetic and created for demonstration purposes.
